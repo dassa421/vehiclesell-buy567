@@ -1,0 +1,1859 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dasun Nadeeshan - Vehicle Marketplace</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #e63946;
+            --secondary: #1d3557;
+            --accent: #f1faee;
+            --dark: #0a0a0a;
+            --light: #ffffff;
+            --gray: #6c757d;
+            --shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .dark-mode {
+            --primary: #ff6b6b;
+            --secondary: #4ecdc4;
+            --accent: #2d3436;
+            --dark: #f1faee;
+            --light: #1d3557;
+            --gray: #b2bec3;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--light);
+            color: var(--dark);
+            transition: all 0.3s ease;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .dark-mode nav {
+            background: rgba(29,53,87,0.95);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 0.6rem 1.5rem;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(230,57,70,0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--dark);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            color: var(--dark);
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            background: linear-gradient(135deg, rgba(29,53,87,0.9), rgba(230,57,70,0.8)), url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1920');
+            background-size: cover;
+            background-position: center;
+            padding: 6rem 5%;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: moveGrid 20s linear infinite;
+        }
+
+        @keyframes moveGrid {
+            0% { transform: translate(0,0); }
+            100% { transform: translate(50px,50px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Search Box */
+        .search-container {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 20px;
+            margin-top: 2rem;
+            animation: fadeInUp 1s ease 0.4s both;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .search-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .search-input {
+            padding: 1rem;
+            border: none;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.9);
+            font-size: 1rem;
+            width: 100%;
+        }
+
+        .search-btn {
+            width: 100%;
+            padding: 1rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .search-btn:hover {
+            background: #c1121f;
+            transform: translateY(-2px);
+        }
+
+        /* Categories Section */
+        .section {
+            padding: 4rem 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--dark);
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .category-card {
+            background: var(--light);
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+        }
+
+        .category-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .category-card h3 {
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .category-card p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Vehicle Grid */
+        .vehicles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .vehicle-card {
+            background: var(--light);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .vehicle-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .vehicle-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            position: relative;
+        }
+
+        .vehicle-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: var(--primary);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .vehicle-favorite {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(255,255,255,0.9);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            color: var(--gray);
+            transition: all 0.3s;
+        }
+
+        .vehicle-favorite:hover, .vehicle-favorite.active {
+            color: var(--primary);
+            transform: scale(1.1);
+        }
+
+        .vehicle-info {
+            padding: 1.5rem;
+        }
+
+        .vehicle-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .vehicle-price {
+            font-size: 1.5rem;
+            color: var(--primary);
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .vehicle-details {
+            display: flex;
+            gap: 1rem;
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .vehicle-details span {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .vehicle-location {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Filters */
+        .filters {
+            background: var(--light);
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .filter-select {
+            padding: 0.8rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            background: white;
+            min-width: 150px;
+            cursor: pointer;
+        }
+
+        /* Forms */
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--light);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .image-upload {
+            border: 2px dashed var(--gray);
+            padding: 2rem;
+            text-align: center;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .image-upload:hover {
+            border-color: var(--primary);
+            background: rgba(230,57,70,0.05);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            background: var(--light);
+            max-width: 900px;
+            margin: 50px auto;
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            animation: modalSlide 0.3s ease;
+        }
+
+        @keyframes modalSlide {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(0,0,0,0.5);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            z-index: 10;
+        }
+
+        .modal-body {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .modal-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            min-height: 400px;
+        }
+
+        .modal-info {
+            padding: 2rem;
+        }
+
+        .modal-price {
+            font-size: 2rem;
+            color: var(--primary);
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .specs-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .spec-item {
+            background: rgba(230,57,70,0.1);
+            padding: 1rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .spec-label {
+            font-size: 0.8rem;
+            color: var(--gray);
+            margin-bottom: 0.3rem;
+        }
+
+        .spec-value {
+            font-weight: bold;
+            color: var(--dark);
+        }
+
+        .contact-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .contact-btn {
+            flex: 1;
+            padding: 1rem;
+            border-radius: 10px;
+            text-align: center;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .whatsapp-btn {
+            background: #25d366;
+            color: white;
+        }
+
+        .call-btn {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* User Dashboard */
+        .dashboard {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .sidebar {
+            background: var(--light);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            height: fit-content;
+        }
+
+        .user-profile {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .user-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin: 0 auto 1rem;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar-menu a {
+            display: block;
+            padding: 1rem;
+            text-decoration: none;
+            color: var(--dark);
+            border-radius: 10px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .sidebar-menu a:hover, .sidebar-menu a.active {
+            background: rgba(230,57,70,0.1);
+            color: var(--primary);
+        }
+
+        .main-content {
+            background: var(--light);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        /* Auth Forms */
+        .auth-container {
+            max-width: 400px;
+            margin: 100px auto;
+            background: var(--light);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .auth-tabs {
+            display: flex;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .auth-tab {
+            flex: 1;
+            padding: 1rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--gray);
+            position: relative;
+        }
+
+        .auth-tab.active {
+            color: var(--primary);
+        }
+
+        .auth-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--primary);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--secondary);
+            color: white;
+            padding: 3rem 5% 1rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .footer-section p, .footer-section a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            line-height: 1.8;
+        }
+
+        .footer-section a:hover {
+            color: var(--primary);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.6);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .modal-body {
+                grid-template-columns: 1fr;
+            }
+            
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-buttons {
+                flex-direction: column;
+            }
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--dark);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            display: none;
+            animation: slideIn 0.3s ease;
+            z-index: 4000;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+            }
+            to {
+                transform: translateX(0);
+            }
+        }
+
+        .toast.success {
+            background: #2ecc71;
+        }
+
+        .toast.error {
+            background: #e74c3c;
+        }
+
+        /* Hidden sections */
+        .page-section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Action Buttons for My Ads */
+        .action-buttons {
+            display: flex;
+            gap: 0.5rem;
+            padding: 0 1.5rem 1.5rem;
+            justify-content: center;
+        }
+
+        .btn-small {
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="#" class="logo" onclick="showPage('home')">
+            <i class="fas fa-car"></i>
+            Dasun Nadeeshan
+        </a>
+        <ul class="nav-links">
+            <li><a onclick="showPage('home')">මුල් පිටුව</a></li>
+            <li><a onclick="showPage('buy')">වාහන මිලදී ගන්න</a></li>
+            <li><a onclick="showPage('sell')">වාහන විකිණීම</a></li>
+            <li><a onclick="showPage('dashboard')">මගේ ගිණුම</a></li>
+        </ul>
+        <div class="nav-buttons">
+            <button class="theme-toggle" onclick="toggleTheme()">
+                <i class="fas fa-moon"></i>
+            </button>
+            <button class="btn btn-primary" onclick="showPage('sell')">
+                <i class="fas fa-plus"></i> දැන්වීමක් දමන්න
+            </button>
+            <button class="btn btn-secondary" onclick="showPage('login')">
+                <i class="fas fa-user"></i> පිවිසෙන්න
+            </button>
+            <div class="mobile-menu" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <div id="home" class="page-section active">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>ශ්‍රී ලංකාවේ විශ්වසනීයම වාහන වෙළඳපොළ</h1>
+                <p>ඔබගේ සිහින වාහනය මිලදී ගන්න හෝ ඔබගේ වාහනය විකිණීමට දැන්වීමක් දමන්න</p>
+                
+                <div class="search-container">
+                    <div class="search-grid">
+                        <select class="search-input" id="heroType">
+                            <option value="">වාහන වර්ගය</option>
+                            <option value="car">මෝටර් රථ</option>
+                            <option value="bike">මෝටර් සයිකල්</option>
+                            <option value="van">වෑන්</option>
+                            <option value="truck">ට්‍රක්</option>
+                        </select>
+                        <select class="search-input" id="heroBrand">
+                            <option value="">වෙළඳ නාමය</option>
+                            <option value="toyota">Toyota</option>
+                            <option value="honda">Honda</option>
+                            <option value="bmw">BMW</option>
+                            <option value="benz">Mercedes</option>
+                        </select>
+                        <select class="search-input" id="heroPrice">
+                            <option value="">මිල පරාසය</option>
+                            <option value="0-1000000">රු. 0 - 10,00,000</option>
+                            <option value="1000000-3000000">රු. 10,00,000 - 30,00,000</option>
+                            <option value="3000000+">රු. 30,00,000+</option>
+                        </select>
+                    </div>
+                    <button class="search-btn" onclick="searchVehicles()">
+                        <i class="fas fa-search"></i> සොයන්න
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Categories -->
+        <section class="section">
+            <h2 class="section-title">වාහන කාණ්ඩ</h2>
+            <div class="categories-grid">
+                <div class="category-card" onclick="filterByCategory('car')">
+                    <div class="category-icon">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <h3>මෝටර් රථ</h3>
+                    <p>1500+ දැන්වීම්</p>
+                </div>
+                <div class="category-card" onclick="filterByCategory('bike')">
+                    <div class="category-icon">
+                        <i class="fas fa-motorcycle"></i>
+                    </div>
+                    <h3>මෝටර් සයිකල්</h3>
+                    <p>800+ දැන්වීම්</p>
+                </div>
+                <div class="category-card" onclick="filterByCategory('van')">
+                    <div class="category-icon">
+                        <i class="fas fa-shuttle-van"></i>
+                    </div>
+                    <h3>වෑන් / ලොරි</h3>
+                    <p>400+ දැන්වීම්</p>
+                </div>
+                <div class="category-card" onclick="filterByCategory('truck')">
+                    <div class="category-icon">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <h3>බර වාහන</h3>
+                    <p>200+ දැන්වීම්</p>
+                </div>
+                <div class="category-card" onclick="filterByCategory('electric')">
+                    <div class="category-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>විදුලි වාහන</h3>
+                    <p>100+ දැන්වීම්</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Vehicles -->
+        <section class="section" style="background: rgba(230,57,70,0.05);">
+            <h2 class="section-title">විශේෂ දැන්වීම්</h2>
+            <div class="vehicles-grid" id="featuredVehicles">
+                <!-- Vehicles will be loaded by JavaScript -->
+            </div>
+            <div style="text-align: center; margin-top: 2rem;">
+                <button class="btn btn-primary" onclick="showPage('buy')">
+                    සියලුම දැන්වීම් බලන්න <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <!-- Buy Vehicles Page -->
+    <div id="buy" class="page-section">
+        <section class="section" style="margin-top: 80px;">
+            <h2 class="section-title">වාහන මිලදී ගන්න</h2>
+            
+            <div class="filters">
+                <select class="filter-select" id="filterType" onchange="applyFilters()">
+                    <option value="">සියලු වර්ග</option>
+                    <option value="car">මෝටර් රථ</option>
+                    <option value="bike">මෝටර් සයිකල්</option>
+                    <option value="van">වෑන්</option>
+                    <option value="truck">ට්‍රක්</option>
+                </select>
+                <select class="filter-select" id="filterBrand" onchange="applyFilters()">
+                    <option value="">සියලු නාම</option>
+                    <option value="toyota">Toyota</option>
+                    <option value="honda">Honda</option>
+                    <option value="bmw">BMW</option>
+                    <option value="benz">Mercedes</option>
+                    <option value="audi">Audi</option>
+                </select>
+                <select class="filter-select" id="filterPrice" onchange="applyFilters()">
+                    <option value="">මිල අනුව</option>
+                    <option value="low">අඩු මිලට</option>
+                    <option value="high">ඉහළ මිලට</option>
+                </select>
+                <select class="filter-select" id="filterFuel" onchange="applyFilters()">
+                    <option value="">ඉන්ධන වර්ගය</option>
+                    <option value="petrol">පෙට්‍රල්</option>
+                    <option value="diesel">ඩීසල්</option>
+                    <option value="electric">විදුලි</option>
+                    <option value="hybrid">හයිබ්‍රිඩ්</option>
+                </select>
+                <button class="btn btn-secondary" onclick="resetFilters()">
+                    <i class="fas fa-undo"></i> නැවත සකසන්න
+                </button>
+            </div>
+
+            <div class="vehicles-grid" id="allVehicles">
+                <!-- All vehicles will be loaded here -->
+            </div>
+        </section>
+    </div>
+
+    <!-- Sell Vehicle Page -->
+    <div id="sell" class="page-section">
+        <section class="section" style="margin-top: 80px;">
+            <h2 class="section-title">ඔබගේ වාහනය විකිණීමට</h2>
+            
+            <div class="form-container">
+                <form id="sellForm" onsubmit="submitVehicle(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>වාහන වර්ගය *</label>
+                            <select required id="sellType">
+                                <option value="">තෝරන්න</option>
+                                <option value="car">මෝටර් රථ</option>
+                                <option value="bike">මෝටර් සයිකල්</option>
+                                <option value="van">වෑන්</option>
+                                <option value="truck">ට්‍රක්</option>
+                                <option value="electric">විදුලි වාහන</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>වෙළඳ නාමය *</label>
+                            <input type="text" required id="sellBrand" placeholder="උදා: Toyota, Honda">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>මොඩලය *</label>
+                            <input type="text" required id="sellModel" placeholder="උදා: Corolla, Civic">
+                        </div>
+                        <div class="form-group">
+                            <label>වසර *</label>
+                            <input type="number" required id="sellYear" min="1900" max="2026" placeholder="2020">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>මිල (රු.) *</label>
+                            <input type="number" required id="sellPrice" placeholder="2500000">
+                        </div>
+                        <div class="form-group">
+                            <label>පැමිණි කිලෝමීටර් *</label>
+                            <input type="number" required id="sellMileage" placeholder="50000">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>ඉන්ධන වර්ගය *</label>
+                            <select required id="sellFuel">
+                                <option value="">තෝරන්න</option>
+                                <option value="petrol">පෙට්‍රල්</option>
+                                <option value="diesel">ඩීසල්</option>
+                                <option value="electric">විදුලි</option>
+                                <option value="hybrid">හයිබ්‍රිඩ්</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>ගියර් පද්ධතිය *</label>
+                            <select required id="sellTransmission">
+                                <option value="">තෝරන්න</option>
+                                <option value="manual">මැනුවල්</option>
+                                <option value="automatic">ඔටෝමැටික්</option>
+                                <option value="cvt">CVT</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>ස්ථානය *</label>
+                        <input type="text" required id="sellLocation" placeholder="උදා: කොළඹ, ගම්පහ">
+                    </div>
+
+                    <div class="form-group">
+                        <label>වාහනයේ විස්තර *</label>
+                        <textarea rows="4" required id="sellDescription" placeholder="වාහනයේ තත්ත්වය, විශේෂතා වැනි විස්තර දක්වන්න..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>පින්තූර උඩුගත කරන්න</label>
+                        <div class="image-upload" onclick="document.getElementById('sellImages').click()">
+                            <i class="fas fa-cloud-upload-alt" style="font-size: 3rem; color: var(--primary); margin-bottom: 1rem;"></i>
+                            <p>පින්තූර තෝරන්න හෝ මෙහි ඇද දමන්න</p>
+                            <input type="file" id="sellImages" multiple accept="image/*" style="display: none;" onchange="previewImages(this)">
+                        </div>
+                        <div id="imagePreview" style="display: flex; gap: 10px; margin-top: 1rem; flex-wrap: wrap;"></div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>ඔබගේ නම *</label>
+                            <input type="text" required id="sellName" placeholder="සම්පූර්ණ නම">
+                        </div>
+                        <div class="form-group">
+                            <label>දුරකථන අංකය *</label>
+                            <input type="tel" required id="sellPhone" placeholder="077 123 4567">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%; padding: 1rem;">
+                        <i class="fas fa-paper-plane"></i> දැන්වීම යොමු කරන්න
+                    </button>
+                </form>
+            </div>
+        </section>
+    </div>
+
+    <!-- Login/Register Page -->
+    <div id="login" class="page-section">
+        <div class="auth-container">
+            <div class="auth-tabs">
+                <button class="auth-tab active" onclick="switchAuth('login')">පිවිසෙන්න</button>
+                <button class="auth-tab" onclick="switchAuth('register')">ලියාපදිංචි වන්න</button>
+            </div>
+
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>ඊමේල්</label>
+                    <input type="email" required placeholder="your@email.com" id="loginEmail">
+                </div>
+                <div class="form-group">
+                    <label>මුරපදය</label>
+                    <input type="password" required placeholder="••••••••" id="loginPassword">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                    පිවිසෙන්න
+                </button>
+                <p style="text-align: center; margin-top: 1rem; color: var(--gray);">
+                    <a href="#" style="color: var(--primary);">මුරපදය අමතකද?</a>
+                </p>
+            </form>
+
+            <form id="registerForm" style="display: none;" onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label>සම්පූර්ණ නම</label>
+                    <input type="text" required placeholder="ඔබගේ නම" id="regName">
+                </div>
+                <div class="form-group">
+                    <label>ඊමේල්</label>
+                    <input type="email" required placeholder="your@email.com" id="regEmail">
+                </div>
+                <div class="form-group">
+                    <label>දුරකථන අංකය</label>
+                    <input type="tel" required placeholder="077 123 4567" id="regPhone">
+                </div>
+                <div class="form-group">
+                    <label>මුරපදය</label>
+                    <input type="password" required placeholder="••••••••" id="regPassword">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                    ලියාපදිංචි වන්න
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- User Dashboard -->
+    <div id="dashboard" class="page-section">
+        <section class="section" style="margin-top: 80px;">
+            <div class="dashboard">
+                <aside class="sidebar">
+                    <div class="user-profile">
+                        <div class="user-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h3 id="userName">Dasun Nadeeshan</h3>
+                        <p style="color: var(--gray); font-size: 0.9rem;">dasun@email.com</p>
+                    </div>
+                    <ul class="sidebar-menu">
+                        <li><a class="active" onclick="showDashboardTab('myads', this)"><i class="fas fa-ad"></i> මගේ දැන්වීම්</a></li>
+                        <li><a onclick="showDashboardTab('favorites', this)"><i class="fas fa-heart"></i> ප්‍රියතම</a></li>
+                        <li><a onclick="showDashboardTab('messages', this)"><i class="fas fa-envelope"></i> පණිවිඩ</a></li>
+                        <li><a onclick="showDashboardTab('settings', this)"><i class="fas fa-cog"></i> සැකසුම්</a></li>
+                        <li><a onclick="logout()"><i class="fas fa-sign-out-alt"></i> පිටවීම</a></li>
+                    </ul>
+                </aside>
+
+                <div class="main-content">
+                    <div id="tab-myads">
+                        <h2 style="margin-bottom: 1.5rem;">මගේ දැන්වීම්</h2>
+                        <div class="vehicles-grid" id="myVehiclesList">
+                            <!-- User's ads will appear here -->
+                        </div>
+                    </div>
+                    
+                    <div id="tab-favorites" style="display: none;">
+                        <h2 style="margin-bottom: 1.5rem;">ප්‍රියතම දැන්වීම්</h2>
+                        <div class="vehicles-grid" id="favoritesList">
+                            <!-- Favorites will appear here -->
+                        </div>
+                    </div>
+
+                    <div id="tab-messages" style="display: none;">
+                        <h2 style="margin-bottom: 1.5rem;">පණිවිඩ</h2>
+                        <p style="color: var(--gray);">නව පණිවිඩ නැත</p>
+                    </div>
+
+                    <div id="tab-settings" style="display: none;">
+                        <h2 style="margin-bottom: 1.5rem;">ගිණුම් සැකසුම්</h2>
+                        <form onsubmit="updateProfile(event)">
+                            <div class="form-group">
+                                <label>නම</label>
+                                <input type="text" value="Dasun Nadeeshan" id="settingName">
+                            </div>
+                            <div class="form-group">
+                                <label>ඊමේල්</label>
+                                <input type="email" value="dasun@email.com" id="settingEmail">
+                            </div>
+                            <div class="form-group">
+                                <label>දුරකථන</label>
+                                <input type="tel" value="077 123 4567" id="settingPhone">
+                            </div>
+                            <button type="submit" class="btn btn-primary">සුරකින්න</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Vehicle Details Modal -->
+    <div id="vehicleModal" class="modal" onclick="closeModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-body">
+                <img src="" alt="Vehicle" class="modal-image" id="modalImage">
+                <div class="modal-info">
+                    <span class="vehicle-badge" id="modalBadge">Used</span>
+                    <h2 id="modalTitle">Toyota Corolla 2020</h2>
+                    <div class="modal-price" id="modalPrice">රු. 5,500,000</div>
+                    
+                    <div class="specs-grid">
+                        <div class="spec-item">
+                            <div class="spec-label">වසර</div>
+                            <div class="spec-value" id="modalYear">2020</div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-label">ඉන්ධන</div>
+                            <div class="spec-value" id="modalFuel">පෙට්‍රල්</div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-label">ගියර්</div>
+                            <div class="spec-value" id="modalTransmission">ඔටෝමැටික්</div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-label">කි.මී.</div>
+                            <div class="spec-value" id="modalMileage">45,000</div>
+                        </div>
+                    </div>
+
+                    <p style="color: var(--gray); line-height: 1.6; margin-bottom: 1.5rem;" id="modalDescription">
+                        වාහනයේ විස්තරය මෙහි දිස්වේ...
+                    </p>
+
+                    <div style="background: rgba(230,57,70,0.1); padding: 1rem; border-radius: 10px; margin-bottom: 1.5rem;">
+                        <p style="font-weight: 600; margin-bottom: 0.5rem;"><i class="fas fa-user"></i> <span id="modalSeller">Dasun Nadeeshan</span></p>
+                        <p style="color: var(--gray); font-size: 0.9rem;"><i class="fas fa-map-marker-alt"></i> <span id="modalLocation">කොළඹ</span></p>
+                    </div>
+
+                    <div class="contact-buttons">
+                        <a href="#" class="contact-btn whatsapp-btn" id="modalWhatsApp" target="_blank">
+                            <i class="fab fa-whatsapp"></i> WhatsApp
+                        </a>
+                        <a href="#" class="contact-btn call-btn" id="modalCall">
+                            <i class="fas fa-phone"></i> අමතන්න
+                        </a>
+                    </div>
+
+                    <button class="btn btn-secondary" style="width: 100%; margin-top: 1rem;" onclick="toggleFavoriteModal()">
+                        <i class="fas fa-heart"></i> ප්‍රියතමයන්ට එකතු කරන්න
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Dasun Nadeeshan Vehicle Marketplace</h3>
+                <p>ශ්‍රී ලංකාවේ විශ්වසනීයම වාහන වෙළඳපොළ. ඔබගේ සිහින වාහනය සොයා ගන්න හෝ ඔබගේ වාහනය ඉක්මනින් විකිණීමට දැන්වීමක් දමන්න.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>ඉක්මන් සබැඳි</h3>
+                <p><a onclick="showPage('home')">මුල් පිටුව</a></p>
+                <p><a onclick="showPage('buy')">වාහන මිලදී ගන්න</a></p>
+                <p><a onclick="showPage('sell')">වාහන විකිණීම</a></p>
+                <p><a onclick="showPage('dashboard')">මගේ ගිණුම</a></p>
+            </div>
+            <div class="footer-section">
+                <h3>වර්ග</h3>
+                <p><a href="#">මෝටර් රථ</a></p>
+                <p><a href="#">මෝටර් සයිකල්</a></p>
+                <p><a href="#">වෑන්</a></p>
+                <p><a href="#">ට්‍රක්</a></p>
+            </div>
+            <div class="footer-section">
+                <h3>අමතන්න</h3>
+                <p><i class="fas fa-phone"></i> 077 123 4567</p>
+                <p><i class="fas fa-envelope"></i> info@dasunnadeeshan.lk</p>
+                <p><i class="fas fa-map-marker-alt"></i> කොළඹ, ශ්‍රී ලංකාව</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Dasun Nadeeshan Vehicle Marketplace. සියලු හිමිකම් ඇවිරිණි.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Sample Data
+        const vehicles = [
+            {
+                id: 1,
+                type: 'car',
+                brand: 'Toyota',
+                model: 'Corolla',
+                year: 2020,
+                price: 5500000,
+                mileage: 45000,
+                fuel: 'පෙට්‍රල්',
+                transmission: 'ඔටෝමැටික්',
+                location: 'කොළඹ',
+                image: 'https://images.unsplash.com/photo-1621007947382-bb3c3968e3bb?auto=format&fit=crop&w=600',
+                description: 'ඉතා හොඳ තත්ත්වයේ ඇති Toyota Corolla. පළමු අයිතිකරු, සම්පූර්ණ සේවා ඉතිහාසය ඇත.',
+                seller: 'Dasun Nadeeshan',
+                phone: '0771234567',
+                condition: 'used'
+            },
+            {
+                id: 2,
+                type: 'car',
+                brand: 'Honda',
+                model: 'Civic',
+                year: 2019,
+                price: 6200000,
+                mileage: 35000,
+                fuel: 'පෙට්‍රල්',
+                transmission: 'ඔටෝමැටික්',
+                location: 'ගම්පහ',
+                image: 'https://images.unsplash.com/photo-1605816988067-b8e93c3d5f54?auto=format&fit=crop&w=600',
+                description: 'Honda Civic 2019. සුපිරි තත්ත්වය, නව ටයර්, බැටරි නවතුන්.',
+                seller: 'සමන් කුමාර',
+                phone: '0772345678',
+                condition: 'used'
+            },
+            {
+                id: 3,
+                type: 'bike',
+                brand: 'Honda',
+                model: 'CBR 250R',
+                year: 2021,
+                price: 850000,
+                mileage: 12000,
+                fuel: 'පෙට්‍රල්',
+                transmission: 'මැනුවල්',
+                location: 'කළුතර',
+                image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=600',
+                description: 'Honda CBR 250R. ඉතා අඩු දුර ගමන් කළ, සම්පූර්ණ සේවා කළ.',
+                seller: 'අමල් ප්‍රේමසිරි',
+                phone: '0773456789',
+                condition: 'used'
+            },
+            {
+                id: 4,
+                type: 'van',
+                brand: 'Toyota',
+                model: 'Hiace',
+                year: 2018,
+                price: 7800000,
+                mileage: 89000,
+                fuel: 'ඩීසල්',
+                transmission: 'මැනුවල්',
+                location: 'මහනුවර',
+                image: 'https://images.unsplash.com/photo-1566008885218-90abf9200ddb?auto=format&fit=crop&w=600',
+                description: 'Toyota Hiace KDH. ව්‍යාපාරික භාවිතයට හොඳයි.',
+                seller: 'නිමල් පෙරේරා',
+                phone: '0774567890',
+                condition: 'used'
+            },
+            {
+                id: 5,
+                type: 'car',
+                brand: 'BMW',
+                model: '3 Series',
+                year: 2021,
+                price: 12500000,
+                mileage: 25000,
+                fuel: 'ඩීසල්',
+                transmission: 'ඔටෝමැටික්',
+                location: 'කොළඹ',
+                image: 'https://images.unsplash.com/photo-1555215695-3004980adade?auto=format&fit=crop&w=600',
+                description: 'BMW 3 Series. ලක්සලු මෝටර්ස් වෙතින් ආනයනය කළ, සම්පූර්ණ වගකීම්.',
+                seller: 'Luxury Motors',
+                phone: '0775678901',
+                condition: 'used'
+            },
+            {
+                id: 6,
+                type: 'electric',
+                brand: 'Tesla',
+                model: 'Model 3',
+                year: 2022,
+                price: 18500000,
+                mileage: 15000,
+                fuel: 'විදුලි',
+                transmission: 'ඔටෝමැටික්',
+                location: 'කොළඹ',
+                image: 'https://images.unsplash.com/photo-1560958089-b8a1929cea89?auto=format&fit=crop&w=600',
+                description: 'Tesla Model 3. සම්පූර්ණ විදුලි වාහනය, සුපිරි කාර්යක්ෂමතාව.',
+                seller: 'Eco Motors',
+                phone: '0776789012',
+                condition: 'used'
+            }
+        ];
+
+        // State Management
+        let currentUser = JSON.parse(localStorage.getItem('currentUser')) || null;
+        let favorites = JSON.parse(localStorage.getItem('favorites')) || [];
+        let myAds = JSON.parse(localStorage.getItem('myAds')) || [];
+        let currentModalVehicle = null;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            loadVehicles();
+            checkAuth();
+            
+            if(localStorage.getItem('darkMode') === 'true') {
+                document.body.classList.add('dark-mode');
+            }
+        });
+
+        // Theme Toggle
+        function toggleTheme() {
+            document.body.classList.toggle('dark-mode');
+            localStorage.setItem('darkMode', document.body.classList.contains('dark-mode'));
+        }
+
+        // Page Navigation
+        function showPage(pageId) {
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            document.getElementById(pageId).classList.add('active');
+            window.scrollTo(0, 0);
+            
+            if(pageId === 'buy') {
+                loadAllVehicles();
+            } else if(pageId === 'dashboard') {
+                if(!currentUser) {
+                    showPage('login');
+                    showToast('කරුණාකර පළමුව පිවිසෙන්න', 'error');
+                    return;
+                }
+                loadMyAds();
+            }
+        }
+
+        // Load Featured Vehicles
+        function loadVehicles() {
+            const container = document.getElementById('featuredVehicles');
+            container.innerHTML = vehicles.slice(0, 3).map(vehicle => createVehicleCard(vehicle)).join('');
+        }
+
+        // Load All Vehicles
+        function loadAllVehicles(filtered = vehicles) {
+            const container = document.getElementById('allVehicles');
+            container.innerHTML = filtered.map(vehicle => createVehicleCard(vehicle)).join('');
+        }
+
+        // Create Vehicle Card HTML
+        function createVehicleCard(vehicle) {
+            const isFav = favorites.includes(vehicle.id);
+            return `
+                <div class="vehicle-card">
+                    <div style="position: relative;">
+                        <img src="${vehicle.image}" alt="${vehicle.brand} ${vehicle.model}" class="vehicle-image">
+                        <span class="vehicle-badge">${vehicle.condition === 'new' ? 'නව' : 'පාවිච්චි කළ'}</span>
+                        <button class="vehicle-favorite ${isFav ? 'active' : ''}" onclick="toggleFavorite(${vehicle.id})">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+                    <div class="vehicle-info">
+                        <h3 class="vehicle-title">${vehicle.brand} ${vehicle.model} ${vehicle.year}</h3>
+                        <div class="vehicle-price">රු. ${vehicle.price.toLocaleString()}</div>
+                        <div class="vehicle-details">
+                            <span><i class="fas fa-road"></i> ${vehicle.mileage.toLocaleString()} km</span>
+                            <span><i class="fas fa-gas-pump"></i> ${vehicle.fuel}</span>
+                        </div>
+                        <div class="vehicle-location">
+                            <i class="fas fa-map-marker-alt"></i> ${vehicle.location}
+                        </div>
+                        <button class="btn btn-primary" style="width: 100%;" onclick="openModal(${vehicle.id})">
+                            විස්තර බලන්න
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Open Vehicle Modal
+        function openModal(vehicleId) {
+            const vehicle = vehicles.find(v => v.id === vehicleId) || myAds.find(v => v.id === vehicleId);
+            if(!vehicle) return;
+
+            currentModalVehicle = vehicle;
+            
+            document.getElementById('modalImage').src = vehicle.image;
+            document.getElementById('modalTitle').textContent = `${vehicle.brand} ${vehicle.model} ${vehicle.year}`;
+            document.getElementById('modalPrice').textContent = `රු. ${vehicle.price.toLocaleString()}`;
+            document.getElementById('modalYear').textContent = vehicle.year;
+            document.getElementById('modalFuel').textContent = vehicle.fuel;
+            document.getElementById('modalTransmission').textContent = vehicle.transmission;
+            document.getElementById('modalMileage').textContent = vehicle.mileage.toLocaleString();
+            document.getElementById('modalDescription').textContent = vehicle.description;
+            document.getElementById('modalSeller').textContent = vehicle.seller;
+            document.getElementById('modalLocation').textContent = vehicle.location;
+            document.getElementById('modalBadge').textContent = vehicle.condition === 'new' ? 'නව' : 'පාවිච්චි කළ';
+            
+            // Set contact links
+            document.getElementById('modalWhatsApp').href = `https://wa.me/94${vehicle.phone}?text=මම%20ඔබගේ%20${vehicle.brand}%20${vehicle.model}%20දැන්වීම%20ගැන%20අවධානය%20යොමු%20කළෙමි`;
+            document.getElementById('modalCall').href = `tel:${vehicle.phone}`;
+
+            document.getElementById('vehicleModal').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Close Modal
+        function closeModal(event) {
+            if(!event || event.target.id === 'vehicleModal' || event.target.closest('.modal-close')) {
+                document.getElementById('vehicleModal').style.display = 'none';
+                document.body.style.overflow = 'auto';
+                currentModalVehicle = null;
+            }
+        }
+
+        // Toggle Favorite
+        function toggleFavorite(vehicleId) {
+            const index = favorites.indexOf(vehicleId);
+            if(index > -1) {
+                favorites.splice(index, 1);
+                showToast('ප්‍රියතමයන්ගෙන් ඉවත් කරන ලදී');
+            } else {
+                favorites.push(vehicleId);
+                showToast('ප්‍රියතමයන්ට එකතු කරන ලදී', 'success');
+            }
+            localStorage.setItem('favorites', JSON.stringify(favorites));
+            loadVehicles();
+            if(document.getElementById('buy').classList.contains('active')) {
+                loadAllVehicles();
+            }
+        }
+
+        // Toggle Favorite from Modal
+        function toggleFavoriteModal() {
+            if(currentModalVehicle) {
+                toggleFavorite(currentModalVehicle.id);
+            }
+        }
+
+        // Filter Functions
+        function filterByCategory(category) {
+            showPage('buy');
+            document.getElementById('filterType').value = category;
+            applyFilters();
+        }
+
+        function applyFilters() {
+            const type = document.getElementById('filterType').value;
+            const brand = document.getElementById('filterBrand').value;
+            const price = document.getElementById('filterPrice').value;
+            const fuel = document.getElementById('filterFuel').value;
+
+            let filtered = vehicles;
+
+            if(type) filtered = filtered.filter(v => v.type === type);
+            if(brand) filtered = filtered.filter(v => v.brand.toLowerCase() === brand);
+            if(fuel) filtered = filtered.filter(v => v.fuel.includes(fuel));
+            
+            if(price === 'low') {
+                filtered.sort((a, b) => a.price - b.price);
+            } else if(price === 'high') {
+                filtered.sort((a, b) => b.price - a.price);
+            }
+
+            loadAllVehicles(filtered);
+        }
+
+        function resetFilters() {
+            document.getElementById('filterType').value = '';
+            document.getElementById('filterBrand').value = '';
+            document.getElementById('filterPrice').value = '';
+            document.getElementById('filterFuel').value = '';
+            loadAllVehicles();
+        }
+
+        function searchVehicles() {
+            showPage('buy');
+            applyFilters();
+        }
+
+        // Sell Vehicle Form
+        function previewImages(input) {
+            const preview = document.getElementById('imagePreview');
+            preview.innerHTML = '';
+            
+            if(input.files) {
+                Array.from(input.files).forEach(file => {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        preview.innerHTML += `<img src="${e.target.result}" style="width: 100px; height: 100px; object-fit: cover; border-radius: 10px;">`;
+                    };
+                    reader.readAsDataURL(file);
+                });
+            }
+        }
+
+        function submitVehicle(event) {
+            event.preventDefault();
+            
+            const newVehicle = {
+                id: Date.now(),
+                type: document.getElementById('sellType').value,
+                brand: document.getElementById('sellBrand').value,
+                model: document.getElementById('sellModel').value,
+                year: parseInt(document.getElementById('sellYear').value),
+                price: parseInt(document.getElementById('sellPrice').value),
+                mileage: parseInt(document.getElementById('sellMileage').value),
+                fuel: document.getElementById('sellFuel').value === 'petrol' ? 'පෙට්‍රල්' : 
+                      document.getElementById('sellFuel').value === 'diesel' ? 'ඩීසල්' : 
+                      document.getElementById('sellFuel').value === 'electric' ? 'විදුලි' : 'හයිබ්‍රිඩ්',
+                transmission: document.getElementById('sellTransmission').value === 'manual' ? 'මැනුවල්' : 
+                             document.getElementById('sellTransmission').value === 'automatic' ? 'ඔටෝමැටික්' : 'CVT',
+                location: document.getElementById('sellLocation').value,
+                description: document.getElementById('sellDescription').value,
+                seller: document.getElementById('sellName').value,
+                phone: document.getElementById('sellPhone').value.replace(/\s/g, ''),
+                image: 'https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=600',
+                condition: 'used'
+            };
+
+            myAds.push(newVehicle);
+            localStorage.setItem('myAds', JSON.stringify(myAds));
+            
+            showToast('දැන්වීම සාර්ථකව යොමු කරන ලදී!', 'success');
+            document.getElementById('sellForm').reset();
+            document.getElementById('imagePreview').innerHTML = '';
+            
+            setTimeout(() => showPage('dashboard'), 1500);
+        }
+
+        // Auth Functions
+        function switchAuth(type) {
+            document.querySelectorAll('.auth-tab').forEach(tab => tab.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            if(type === 'login') {
+                document.getElementById('loginForm').style.display = 'block';
+                document.getElementById('registerForm').style.display = 'none';
+            } else {
+                document.getElementById('loginForm').style.display = 'none';
+                document.getElementById('registerForm').style.display = 'block';
+            }
+        }
+
+        function handleLogin(event) {
+            event.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            
+            currentUser = {
+                name: 'Dasun Nadeeshan',
+                email: email
+            };
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            
+            showToast('සාර්ථකව පිවිසුණා!', 'success');
+            setTimeout(() => showPage('dashboard'), 1000);
+        }
+
+        function handleRegister(event) {
+            event.preventDefault();
+            const name = document.getElementById('regName').value;
+            const email = document.getElementById('regEmail').value;
+            
+            currentUser = { name, email };
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            
+            showToast('ලියාපදිංචිය සාර්ථකයි!', 'success');
+            setTimeout(() => showPage('dashboard'), 1000);
+        }
+
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem('currentUser');
+            showToast('පිටවීම සාර්ථකයි');
+            setTimeout(() => showPage('home'), 1000);
+        }
+
+        function checkAuth() {
+            if(currentUser) {
+                document.getElementById('userName').textContent = currentUser.name;
+            }
+        }
+
+        // Dashboard Functions
+        function showDashboardTab(tab, element) {
+            document.querySelectorAll('.sidebar-menu a').forEach(a => a.classList.remove('active'));
+            if(element) element.classList.add('active');
+            
+            document.getElementById('tab-myads').style.display = 'none';
+            document.getElementById('tab-favorites').style.display = 'none';
+            document.getElementById('tab-messages').style.display = 'none';
+            document.getElementById('tab-settings').style.display = 'none';
+            
+            document.getElementById(`tab-${tab}`).style.display = 'block';
+            
+            if(tab === 'favorites') loadFavorites();
+            if(tab === 'myads') loadMyAds();
+        }
+
+        function loadMyAds() {
+            const container = document.getElementById('myVehiclesList');
+            
+            if(myAds.length === 0) {
+                container.innerHTML = '<p style="color: var(--gray);">ඔබට දැන්වීම් නැත. <a onclick="showPage(\'sell\')" style="color: var(--primary); cursor: pointer;">දැන්වීමක් දමන්න</a></p>';
+                return;
+            }
+            
+            container.innerHTML = myAds.map(vehicle => `
+                <div class="vehicle-card">
+                    <div style="position: relative;">
+                        <img src="${vehicle.image}" alt="${vehicle.brand} ${vehicle.model}" class="vehicle-image">
+                        <span class="vehicle-badge">${vehicle.condition === 'new' ? 'නව' : 'පාවිච්චි කළ'}</span>
+                    </div>
+                    <div class="vehicle-info">
+                        <h3 class="vehicle-title">${vehicle.brand} ${vehicle.model} ${vehicle.year}</h3>
+                        <div class="vehicle-price">රු. ${vehicle.price.toLocaleString()}</div>
+                        <div class="vehicle-details">
+                            <span><i class="fas fa-road"></i> ${vehicle.mileage.toLocaleString()} km</span>
+                            <span><i class="fas fa-gas-pump"></i> ${vehicle.fuel}</span>
+                        </div>
+                        <div class="vehicle-location">
+                            <i class="fas fa-map-marker-alt"></i> ${vehicle.location}
+                        </div>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="btn btn-secondary btn-small" onclick="deleteAd(${vehicle.id})">
+                            <i class="fas fa-trash"></i> මකන්න
+                        </button>
+                        <button class="btn btn-primary btn-small" onclick="openModal(${vehicle.id})">
+                            <i class="fas fa-eye"></i> බලන්න
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function loadFavorites() {
+            const container = document.getElementById('favoritesList');
+            const favVehicles = vehicles.filter(v => favorites.includes(v.id));
+            
+            if(favVehicles.length === 0) {
+                container.innerHTML = '<p style="color: var(--gray);">ප්‍රියතම දැන්වීම් නැත</p>';
+                return;
+            }
+            
+            container.innerHTML = favVehicles.map(vehicle => createVehicleCard(vehicle)).join('');
+        }
+
+        function deleteAd(id) {
+            if(confirm('ඔබට මෙම දැන්වීම මකා දැමීමට අවශ්‍යද?')) {
+                myAds = myAds.filter(ad => ad.id !== id);
+                localStorage.setItem('myAds', JSON.stringify(myAds));
+                loadMyAds();
+                showToast('දැන්වීම මකා දමන ලදී');
+            }
+        }
+
+        function updateProfile(event) {
+            event.preventDefault();
+            showToast('පැතිකඩ යාවත්කාලීන කරන ලදී', 'success');
+        }
+
+        // Toast Notification
+        function showToast(message, type = '') {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = 'toast ' + type;
+            toast.style.display = 'block';
+            
+            setTimeout(() => {
+                toast.style.display = 'none';
+            }, 3000);
+        }
+
+        // Mobile Menu
+        function toggleMobileMenu() {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+        }
+    </script>
+</body>
+</html>
